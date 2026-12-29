@@ -1,0 +1,175 @@
+$ gcc -g demo2.c -o demo2
+$ ls -l demo2
+-rwxrwxr-x 1 dada dada 72192 Oct  5 04:26 demo2
+
+$ gdb ./demo2
++break 22
+Breakpoint 1 at 0x864: file demo2.c, line 23.
++run
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/aarch64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, main () at demo2.c:23
+23	    printf("Ready for Text/Data segment inspection!\n");
+
+$ gdb ./demo2
++break 22
+Breakpoint 1 at 0x864: file demo2.c, line 23.
++run
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/aarch64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, main () at demo2.c:23
+23	    printf("Ready for Text/Data segment inspection!\n");
++info files
+Symbols from "/home/dada/Lab4_1/demo2".
+Native process:
+	Using the running image of child process 9799.
+	While running this, GDB does not access memory from...
+Local exec file:
+	`/home/dada/Lab4_1/demo2', file type elf64-littleaarch64.
+	Entry point: 0xaaaaaaaa06c0
+	0x0000aaaaaaaa0270 - 0x0000aaaaaaaa0294 is .note.gnu.build-id
+	0x0000aaaaaaaa0294 - 0x0000aaaaaaaa02af is .interp
+	0x0000aaaaaaaa02b0 - 0x0000aaaaaaaa02cc is .gnu.hash
+	0x0000aaaaaaaa02d0 - 0x0000aaaaaaaa03d8 is .dynsym
+	0x0000aaaaaaaa03d8 - 0x0000aaaaaaaa0471 is .dynstr
+	0x0000aaaaaaaa0472 - 0x0000aaaaaaaa0488 is .gnu.version
+	0x0000aaaaaaaa0488 - 0x0000aaaaaaaa04b8 is .gnu.version_r
+	0x0000aaaaaaaa04b8 - 0x0000aaaaaaaa0590 is .rela.dyn
+	0x0000aaaaaaaa0590 - 0x0000aaaaaaaa0620 is .rela.plt
+	0x0000aaaaaaaa0620 - 0x0000aaaaaaaa063c is .init
+	0x0000aaaaaaaa0640 - 0x0000aaaaaaaa06c0 is .plt
+	0x0000aaaaaaaa06c0 - 0x0000aaaaaaaa087c is .text
+	0x0000aaaaaaaa087c - 0x0000aaaaaaaa0894 is .fini
+	0x0000aaaaaaaa0898 - 0x0000aaaaaaaa0990 is .rodata
+	0x0000aaaaaaaa0990 - 0x0000aaaaaaaa09d4 is .eh_frame_hdr
+	0x0000aaaaaaaa09d8 - 0x0000aaaaaaaa0aac is .eh_frame
+	0x0000aaaaaaaa0aac - 0x0000aaaaaaaa0acc is .note.ABI-tag
+	0x0000aaaaaaabfd88 - 0x0000aaaaaaabfd90 is .init_array
+	0x0000aaaaaaabfd90 - 0x0000aaaaaaabfd98 is .fini_array
+	0x0000aaaaaaabfd98 - 0x0000aaaaaaabff88 is .dynamic
+	0x0000aaaaaaabff88 - 0x0000aaaaaaac0000 is .got
+	0x0000aaaaaaac0000 - 0x0000aaaaaaac0020 is .data
+	0x0000aaaaaaac0020 - 0x0000aaaaaaac0028 is .bss
+	0x0000fffff7fbe238 - 0x0000fffff7fbe25c is .note.gnu.build-id in /lib/ld-linux-aarch64.so.1
+	0x0000fffff7fbe260 - 0x0000fffff7fbe3b8 is .gnu.hash in /lib/ld-linux-aarch64.so.1
+	0x0000fffff7fbe3b8 - 0x0000fffff7fbe778 is .dynsym in /lib/ld-linux-aarch64.so.1
+	0x0000fffff7fbe778 - 0x0000fffff7fbea22 is .dynstr in /lib/ld-linux-aarch64.so.1
+	0x0000fffff7fbea22 - 0x0000fffff7fbea72 is .gnu.version in /lib/ld-linux-aarch64.so.1
+	0x0000fffff7fbea78 - 0x0000fffff7fbeb1c is .gnu.version_d in /lib/ld-linux-aarch64.so.1
+	0x0000fffff7fbeb20 - 0x0000fffff7fbeb38 is .rela.dyn in /lib/ld-linux-aarch64.so.1
+	0x0000fffff7fbeb38 - 0x0000fffff7fbeb60 is .relr.dyn in /lib/ld-linux-aarch64.so.1
+	0x0000fffff7fbeb80 - 0x0000fffff7fdd058 is .text in /lib/ld-linux-aarch64.so.1
+	0x0000fffff7fdd060 - 0x0000fffff7fe2a58 is .rodata in /lib/ld-linux-aarch64.so.1
+	0x0000fffff7fe2a58 - 0x0000fffff7fe2a59 is .stapsdt.base in /lib/ld-linux-aarch64.so.1
+	0x0000fffff7fe2a5c - 0x0000fffff7fe3418 is .eh_frame_hdr in /lib/ld-linux-aarch64.so.1
+	0x0000fffff7fe3418 - 0x0000fffff7fe74fc is .eh_frame in /lib/ld-linux-aarch64.so.1
+	0x0000fffff7fe7500 - 0x0000fffff7fe7520 is .note.gnu.property in /lib/ld-linux-aarch64.so.1
+	0x0000fffff7ffcd28 - 0x0000fffff7ffcd30 is .init_array in /lib/ld-linux-aarch64.so.1
+	0x0000fffff7ffcd30 - 0x0000fffff7ffde28 is .data.rel.ro in /lib/ld-linux-aarch64.so.1
+	0x0000fffff7ffde28 - 0x0000fffff7ffdfb8 is .dynamic in /lib/ld-linux-aarch64.so.1
+	0x0000fffff7ffdfb8 - 0x0000fffff7ffe000 is .got in /lib/ld-linux-aarch64.so.1
+	0x0000fffff7ffe000 - 0x0000fffff7ffe8e4 is .data in /lib/ld-linux-aarch64.so.1
+	0x0000fffff7ffe8f0 - 0x0000fffff7fff340 is .bss in /lib/ld-linux-aarch64.so.1
+	0x0000fffff7ffa0e8 - 0x0000fffff7ffa124 is .gnu.hash in system-supplied DSO at 0xfffff7ffa000
+	0x0000fffff7ffa128 - 0x0000fffff7ffa1d0 is .dynsym in system-supplied DSO at 0xfffff7ffa000
+	0x0000fffff7ffa1d0 - 0x0000fffff7ffa25a is .dynstr in system-supplied DSO at 0xfffff7ffa000
+	0x0000fffff7ffa25a - 0x0000fffff7ffa268 is .gnu.version in system-supplied DSO at 0xfffff7ffa000
+	0x0000fffff7ffa268 - 0x0000fffff7ffa2a0 is .gnu.version_d in system-supplied DSO at 0xfffff7ffa000
+	0x0000fffff7ffa2a0 - 0x0000fffff7ffa2f4 is .note in system-supplied DSO at 0xfffff7ffa000
+	0x0000fffff7ffa300 - 0x0000fffff7ffaf44 is .text in system-supplied DSO at 0xfffff7ffa000
+	0x0000fffff7ffaf44 - 0x0000fffff7ffaf8c is .altinstructions in system-supplied DSO at 0xfffff7ffa000
+	0x0000fffff7ffaf90 - 0x0000fffff7ffb0a0 is .dynamic in system-supplied DSO at 0xfffff7ffa000
+	0x0000fffff7ffb0a0 - 0x0000fffff7ffb0c0 is .rodata in system-supplied DSO at 0xfffff7ffa000
+	0x0000fffff7dd0318 - 0x0000fffff7dd033c is .note.gnu.build-id in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7dd0340 - 0x0000fffff7dd532c is .gnu.hash in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7dd5330 - 0x0000fffff7de7618 is .dynsym in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7de7618 - 0x0000fffff7defe0b is .dynstr in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7defe0c - 0x0000fffff7df164a is .gnu.version in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7df1650 - 0x0000fffff7df19bc is .gnu.version_d in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7df19c0 - 0x0000fffff7df1a00 is .gnu.version_r in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7df1a00 - 0x0000fffff7df21b0 is .rela.dyn in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7df21b0 - 0x0000fffff7df2390 is .rela.plt in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7df2390 - 0x0000fffff7df2498 is .relr.dyn in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7df24a0 - 0x0000fffff7df2600 is .plt in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7df2600 - 0x0000fffff7f22294 is .text in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7f222a0 - 0x0000fffff7f44096 is .rodata in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7f44096 - 0x0000fffff7f44097 is .stapsdt.base in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7f44098 - 0x0000fffff7f440b3 is .interp in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7f440b4 - 0x0000fffff7f4aec8 is .eh_frame_hdr in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7f4aec8 - 0x0000fffff7f78404 is .eh_frame in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7f78404 - 0x0000fffff7f78953 is .gcc_except_table in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7f78958 - 0x0000fffff7f78978 is .note.gnu.property in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7f78978 - 0x0000fffff7f78998 is .note.ABI-tag in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7f8d080 - 0x0000fffff7f8d0b0 is .tdata in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7f8d0b0 - 0x0000fffff7f8d100 is .tbss in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7f8d0b0 - 0x0000fffff7f8d0d0 is .init_array in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7f8d0d0 - 0x0000fffff7f8fa88 is .data.rel.ro in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7f8fa88 - 0x0000fffff7f8fc98 is .dynamic in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7f8fc98 - 0x0000fffff7f90000 is .got in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7f90000 - 0x0000fffff7f914d8 is .data in /usr/lib/aarch64-linux-gnu/libc.so.6
+	0x0000fffff7f914e0 - 0x0000fffff7f9de40 is .bss in /usr/lib/aarch64-linux-gnu/libc.so.6
+
+$ gdb ./demo2
++break 22
+Breakpoint 1 at 0x864: file demo2.c, line 23.
++run
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/aarch64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, main () at demo2.c:23
+23	    printf("Ready for Text/Data segment inspection!\n");
++print &data_global_var
+$1 = (int *) 0xaaaaaaac0010 <data_global_var>
++x/wx &data_global_var
+0xaaaaaaac0010 <data_global_var>:	0x12345678
++print text_string_literal
+$2 = 0xaaaaaaaa08a0 " Text_Segment_Verification"
++x/s text_string_literal
+0xaaaaaaaa08a0:	" Text_Segment_Verification"
++print &text_string_literal
+$3 = (const char **) 0xaaaaaaac0018 <text_string_literal>
+
+$ gdb ./demo2
++break 22
+Breakpoint 1 at 0x864: file demo2.c, line 23.
++run
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/aarch64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, main () at demo2.c:23
+23	    printf("Ready for Text/Data segment inspection!\n");
++continue
+Addresses:
+Data (Global Initialized): 0xaaaaaaac0010
+Text String (ROData): 0xaaaaaaaa08a0
+Text Code (Function): 0xaaaaaaaa07e8
+Executing within the text segment instruction block.
+Ready for Text/Data segment inspection!
+[Inferior 1 (process 9815) exited normally]
+
